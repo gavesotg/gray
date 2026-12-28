@@ -69,6 +69,11 @@
       line-height: 1.5;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -80,7 +85,13 @@
       padding: 0;
       cursor: pointer;
     }
-    img { display: block; max-width: 100%; }
+    img {
+      display: block;
+      max-width: 100%;
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
 
     :focus-visible {
       outline: 2px solid var(--red-bright);
@@ -1169,8 +1180,25 @@
           closeModal();
         }
       });
+
+      // Антикопирование и запрет выделения
+      ['copy', 'cut', 'dragstart', 'contextmenu'].forEach((eventName) => {
+        document.addEventListener(eventName, (e) => {
+          e.preventDefault();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const key = e.key.toLowerCase();
+        const mod = e.ctrlKey || e.metaKey;
+        if (
+          e.key === 'F12' ||
+          (mod && ['c', 'x', 'a', 'u', 's'].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
     })();
   </script>
 </body>
 </html>
-
